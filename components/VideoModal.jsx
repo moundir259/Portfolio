@@ -1,77 +1,110 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
-function getYouTubeEmbedUrl(url) {
-  const patterns = [
-    /youtu\.be\/([a-zA-Z0-9_-]+)/,
-    /youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)/,
-    /youtube\.com\/embed\/([a-zA-Z0-9_-]+)/,
-    /youtube\.com\/shorts\/([a-zA-Z0-9_-]+)/,
-  ];
-  for (const re of patterns) {
-    const match = url.match(re);
-    if (match) return `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0`;
-  }
-  return null;
+function getYouTubeId(url) {
+  return url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]+)/)?.[1];
 }
 
-export default function VideoModal({ videoUrl, title, format = "16:9", onClose }) {
-  const isPortrait = format === "9:16";
-  const youtubeEmbed = getYouTubeEmbedUrl(videoUrl);
+export default function VideoModal({ project, onClose }) {
+  const ref = useRef(null);
+  const closeRef = useRef(null);
+  const youtubeId = getYouTubeId(project.videoUrl);
+  const portrait = project.format === "9:16";
 
+  // A native modal dialog keeps keyboard focus inside and closes on Escape.
   useEffect(() => {
-    function handleKey(e) {
-      if (e.key === "Escape") onClose();
-    }
-    document.addEventListener("keydown", handleKey);
-    document.body.style.overflow = "hidden";
+    const dialog = ref.current;
+    const opener = document.activeElement;
+    dialog.showModal();
+    // Otherwise the YouTube frame takes focus and swallows the Escape key.
+    closeRef.current.focus({ preventScroll: true });
+    document.documentElement.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", handleKey);
-      document.body.style.overflow = "";
+      dialog.close();
+      document.documentElement.style.overflow = "";
+      opener?.focus({ preventScroll: true });
     };
-  }, [onClose]);
+  }, []);
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/90 backdrop-blur-sm px-4 py-10"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
+    <dialog
+      ref={ref}
+      className="player"
+      aria-label={project.title}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (!e.target.closest("[data-keep-open]")) onClose();
+      }}
     >
       <button
+        ref={closeRef}
+        type="button"
         onClick={onClose}
-        aria-label="Close video"
-        className="absolute top-5 right-5 sm:top-8 sm:right-8 text-parchment/80 hover:text-ember font-mono text-sm uppercase tracking-widest2 border border-parchment/25 rounded-full px-4 py-2 hover:border-ember transition-colors"
+        className="btn btn-sm !fixed right-4 top-4 z-10 sm:right-8 sm:top-6"
       >
-        Close ✕
+        Close
       </button>
-
       <div
-        className={`relative w-full ${isPortrait ? "max-w-sm" : "max-w-4xl"} ${
-          isPortrait ? "aspect-[9/16]" : "aspect-video"
-        } bg-black rounded-sm overflow-hidden border border-brass/30 shadow-2xl`}
-        onClick={(e) => e.stopPropagation()}
+        className={`mx-auto flex min-h-full w-full flex-col items-center justify-center gap-6 px-4 pb-8 pt-20 ${
+          portrait ? "max-w-5xl md:flex-row md:gap-12" : "max-w-5xl"
+        }`}
       >
-        {youtubeEmbed ? (
-          <iframe
-            src={youtubeEmbed}
-            title={title}
-            className="w-full h-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        ) : (
-          <video
-            className="w-full h-full object-contain"
-            src={videoUrl}
-            controls
-            autoPlay
-            playsInline
-          />
-        )}
+        <div
+          data-keep-open
+          className="shrink-0 overflow-hidden rounded-2xl bg-black"
+          style={
+            portrait
+              ? { aspectRatio: "9 / 16", width: "min(100%, calc(72svh * 9 / 16))" }
+              : { aspectRatio: "16 / 9", width: "min(100%, calc(62svh * 16 / 9))" }
+          }
+        >
+          {youtubeId ? (
+            <iframe
+              src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`}
+              title={project.title}
+              className="h-full w-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <video
+              className="h-full w-full object-contain"
+              src={project.videoUrl}
+              controls
+              autoPlay
+              playsInline
+            />
+          )}
+        </div>
+
+        <div data-keep-open className="w-full max-w-3xl">
+          <h2 className="heading text-2xl sm:text-3xl">{project.title}</h2>
+          {project.titleAr && (
+            <p lang="ar" dir="rtl" className="mt-2 w-fit text-xl font-bold text-sun">
+              {project.titleAr}
+            </p>
+          )}
+          <p className="mt-3 font-semibold text-paper">{project.tagline}</p>
+          <p className="mt-3 text-sm leading-relaxed text-mist sm:text-base">{project.description}</p>
+          {project.tools && (
+            <p className="mt-3 text-sm text-mist">Made with {project.tools.join(", ")}</p>
+          )}
+          {youtubeId && (
+            <a
+              href={project.videoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-sm btn-blue mt-6"
+            >
+              Open on YouTube
+            </a>
+          )}
+        </div>
       </div>
-    </div>
+    </dialog>
   );
 }
