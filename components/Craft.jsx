@@ -2,36 +2,30 @@ import { process, toolkit } from "@/data/site";
 
 export default function Craft() {
   return (
-    <section id="process" className="bg-ink-soft border-y border-white/10">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 py-24 sm:py-32">
-        <p className="eyebrow mb-4">Process</p>
-        <h2 className="font-display text-4xl sm:text-5xl text-parchment mb-16 max-w-xl">
-          How it gets made.
-        </h2>
-
-        <div className="grid md:grid-cols-3 gap-10 mb-24">
+    <section id="process" className="bg-paper py-20 text-ink sm:py-28">
+      <div className="wrap">
+        <h2 className="heading mb-12 text-4xl !text-ink sm:text-5xl">How it gets made</h2>
+        <ol className="mb-20 grid gap-10 md:grid-cols-3">
           {process.map((p, i) => (
-            <div key={p.step} className="border-t border-brass/30 pt-6">
-              <span className="font-mono text-ember text-sm">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="font-display text-2xl text-parchment mt-3 mb-3">{p.step}</h3>
-              <p className="text-parchment/70 leading-relaxed text-sm">{p.detail}</p>
-            </div>
+            <li key={p.step}>
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-sun font-display text-xl font-extrabold">
+                {i + 1}
+              </span>
+              <h3 className="mb-2 mt-5 font-display text-2xl font-extrabold">{p.step}</h3>
+              <p className="leading-relaxed text-[#3A4666]">{p.detail}</p>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        <p className="eyebrow mb-4">Instruments</p>
-        <h2 className="font-display text-3xl sm:text-4xl text-parchment mb-10 max-w-xl">
-          The toolkit behind every scene.
-        </h2>
-
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-5">
+        <h2 className="heading mb-6 text-3xl !text-ink sm:text-4xl">The toolkit</h2>
+        <dl className="divide-y divide-[#CBD5EE]">
           {toolkit.map((tool) => (
-            <div key={tool.name} className="flex flex-col gap-1">
-              <span className="font-display text-lg text-parchment">{tool.name}</span>
-              <span className="text-sm text-parchment/60">{tool.use}</span>
+            <div key={tool.name} className="flex flex-col py-4 sm:flex-row sm:items-baseline">
+              <dt className="font-display text-xl font-extrabold sm:w-64">{tool.name}</dt>
+              <dd className="text-[#3A4666]">{tool.use}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

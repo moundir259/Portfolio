@@ -1,8 +1,8 @@
 # Moundir Rammit — Portfolio
 
 A Next.js (App Router) portfolio site built to get clients to reach out directly —
-framed as a director's showreel, with your work organized by category, a live
-scroll-timecode bar, a credits ticker, and a one-tap WhatsApp contact flow.
+with your work in three sections (Cinematic, Education, Marketing Ads), a credits
+ticker, and a one-tap WhatsApp contact flow.
 
 This version is set up to deploy cleanly to **Vercel** and push cleanly to
 **GitHub** — no video files are stored in the repo, and all images are
@@ -10,7 +10,7 @@ compressed `.webp`.
 
 ## Run it locally
 
-You need [Node.js](https://nodejs.org) 18 or newer installed.
+You need [Node.js](https://nodejs.org) 20.9 or newer (Vercel uses 22, set in `package.json`) installed.
 
 ```bash
 npm install
@@ -45,12 +45,11 @@ No environment variables are required for the current setup.
 Large video files are never committed to GitHub. Instead, each project in
 `data/projects.js` points to a `videoUrl`, which can be:
 
-- a **Cloudinary** direct file link (what's used for the two projects already
-  wired up), or
+- a **Cloudinary** direct file link, or
 - a **YouTube** link (Unlisted works fine) — `youtube.com/watch?v=...` or
   `youtu.be/...`
 
-Clicking "Watch Video" on any project opens a lightbox (`components/VideoModal.jsx`)
+Clicking any project opens a lightbox (`components/VideoModal.jsx`)
 that loads the video from that URL — nothing plays until the visitor clicks,
 which keeps the site fast.
 
@@ -66,31 +65,29 @@ existing object and fill in your own values — nothing else needs to change:
 
 ```js
 {
-  scene: "03",
-  category: "AI Experiments",   // one of the categories below
+  category: "education",         // "cinematic", "education" or "ads"
   client: "Client Name",
   title: "Project Title",
+  titleAr: "عنوان",              // optional Arabic title
   tagline: "One line that sells the idea.",
   year: "2026",
   format: "16:9",                // or "9:16" for vertical
-  runtime: "00:00:12",
+  runtime: "0:12",
   role: "AI Creative Direction · Post",
   description: "A short paragraph on the brief and the approach.",
-  tools: ["Sora", "VEO", "Seedance", "Premiere Pro"],
+  tools: ["Veo 3", "CapCut"],    // optional
   image: "/images/covers/your-cover.webp",
-  videoUrl: "https://res.cloudinary.com/your-cloud/video/upload/....mp4",
+  videoUrl: "https://youtu.be/...",
 }
 ```
 
-Categories currently supported (edit the list in `data/projects.js` if you
-want different ones): **AI Commercials · UGC Ads · AI Experiments · Personal
-Creative Projects**. The filter bar on the site is generated automatically
-from whichever categories your projects actually use.
+The project appears in the section named by its `category`. Section names,
+intros and button pictures are in the `categories` list in the same file.
 
 ### Cover images
 
 Add a small, compressed cover image to `public/images/covers/` — aim for a
-`.webp` around 800×1000px and under 100KB. A quick way to produce one from
+`.webp` in the same shape as the video (1280×720 or 720×1280) and under 150KB. A quick way to produce one from
 any image or exported video frame:
 
 ```bash
@@ -149,8 +146,7 @@ apps — both use Next.js's automatic file-based conventions, so no extra
 code is needed if you want to swap them for your own artwork later (just
 replace the files, same names).
 
-Update `siteUrl` at the top of `app/layout.js` once you have your real
-domain, so Open Graph links resolve correctly.
+The live domain used in social previews is picked up from Vercel automatically.
 
 ## About the "Framer" question
 
@@ -168,7 +164,7 @@ paths if you want to keep editing visually in Framer instead of code:
 
 ```
 app/                 Next.js App Router: layout, page, global styles, icon, OG image
-components/          One file per section/piece (Hero, Work, ProjectCard, VideoModal, About, Craft, Contact, Nav, Ticker, ScrollProgress)
+components/          One file per section/piece (Hero, Work, ProjectCard, VideoModal, About, Craft, Contact, Nav, Ticker, PointerReact)
 data/                projects.js (your case studies) and site.js (contact, social, toolkit)
 public/images/       Compressed .webp cover images and portrait — no video files
 ```

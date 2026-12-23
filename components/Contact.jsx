@@ -8,57 +8,54 @@ function WhatsappIcon(props) {
   );
 }
 
+const profiles = socialLinks.filter((l) => l.label !== "Email" && l.label !== "WhatsApp");
+
 export default function Contact() {
   return (
-    <section id="contact" className="max-w-6xl mx-auto px-6 sm:px-8 py-24 sm:py-36">
-      <p className="eyebrow mb-6">Contact</p>
-      <h2 className="font-display italic text-4xl sm:text-6xl text-parchment max-w-3xl leading-tight mb-8">
-        Have a brand that deserves a better frame?
-      </h2>
-      <p className="text-parchment/75 max-w-xl mb-12 text-lg">
-        Open to new commercial and narrative projects. The fastest way to reach me is WhatsApp —
-        message me the brief and I'll reply directly.
-      </p>
+    <section id="contact" className="stage pt-20 sm:pt-28">
+      <div className="wrap">
+        <h2 className="heading mb-8 max-w-4xl text-4xl sm:text-6xl">
+          Have a brand that deserves a better frame?
+        </h2>
+        <p className="mb-12 max-w-xl text-lg text-mist">
+          Open to new commercial, educational and narrative projects. The fastest way to reach me
+          is WhatsApp: message me the brief and I’ll reply directly.
+        </p>
 
-      <div className="flex flex-wrap items-center gap-4 mb-20">
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 rounded-full bg-ember px-7 py-4 text-sm font-mono uppercase tracking-widest2 text-ink hover:bg-ember-soft transition-colors"
-        >
-          <WhatsappIcon className="w-4 h-4" />
-          Message on WhatsApp
-        </a>
-        <a
-          href={emailHref}
-          className="inline-flex items-center gap-2 rounded-full border border-parchment/25 px-7 py-4 text-sm font-mono uppercase tracking-widest2 text-parchment/80 hover:border-parchment/60 hover:text-parchment transition-colors"
-        >
-          {site.email}
-        </a>
-      </div>
+        <div className="flex flex-col gap-5 sm:flex-row sm:flex-wrap">
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn sm:px-9">
+            <WhatsappIcon className="h-5 w-5" />
+            Message on WhatsApp
+          </a>
+          <a href={emailHref} className="btn btn-blue sm:px-9">
+            {site.email}
+          </a>
+        </div>
 
-      {socialLinks.filter((l) => l.label !== "Email" && l.label !== "WhatsApp").length > 0 && (
-        <div className="flex flex-wrap gap-x-6 gap-y-2 mb-16 font-mono text-xs uppercase tracking-widest2 text-smoke">
-          {socialLinks
-            .filter((l) => l.label !== "Email" && l.label !== "WhatsApp")
-            .map((l) => (
+        {profiles.length > 0 && (
+          <div className="mt-10 flex flex-wrap gap-4">
+            {profiles.map((l) => (
               <a
                 key={l.label}
                 href={l.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-ember transition-colors"
+                className="btn btn-sm btn-blue"
               >
                 {l.label}
               </a>
             ))}
-        </div>
-      )}
+          </div>
+        )}
 
-      <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between gap-4 text-xs font-mono uppercase tracking-widest2 text-smoke">
-        <span>© {new Date().getFullYear()} {site.name}</span>
-        <span>{site.role} · {site.location}</span>
+        <footer className="mt-24 flex flex-col justify-between gap-2 border-t border-line py-8 text-sm text-mist sm:flex-row">
+          <span>
+            © {new Date().getFullYear()} {site.name}
+          </span>
+          <span>
+            {site.role}, {site.location}
+          </span>
+        </footer>
       </div>
     </section>
   );

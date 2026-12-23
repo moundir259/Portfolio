@@ -10,16 +10,17 @@ const credits = [
 ];
 
 export default function Ticker() {
-  const items = [...credits, ...credits];
   return (
-    <div className="border-y border-white/10 bg-ink-soft py-4 overflow-hidden">
+    <div className="marquee overflow-hidden bg-sun py-4">
       <div className="marquee-track">
-        {items.map((c, i) => (
+        {[...credits, ...credits].map((c, i) => (
           <span
             key={i}
-            className="mx-6 font-mono text-xs sm:text-sm uppercase tracking-widest2 text-smoke whitespace-nowrap"
+            aria-hidden={i >= credits.length}
+            className="flex items-center whitespace-nowrap font-display text-lg font-extrabold text-ink"
           >
-            {c} <span className="text-ember ml-6">✦</span>
+            <span className="mx-7">{c}</span>
+            <span className="h-2 w-2 rounded-full bg-play" />
           </span>
         ))}
       </div>

@@ -1,23 +1,37 @@
 import { whatsappHref } from "@/data/site";
+import { categories } from "@/data/projects";
+
+const links = [
+  ...categories.map((c) => ({ href: `#${c.id}`, label: c.label })),
+  { href: "#about", label: "About" },
+  { href: "#process", label: "Process" },
+  { href: "#contact", label: "Contact" },
+];
 
 export default function Nav() {
   return (
-    <header className="fixed top-[3px] left-0 right-0 z-40 backdrop-blur-md bg-ink/70 border-b border-white/5">
-      <nav className="max-w-6xl mx-auto flex items-center justify-between px-6 sm:px-8 h-16">
-        <a href="#top" className="font-display text-lg tracking-wide text-parchment">
-          Moundir<span className="text-ember">.</span>Rammit
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink/90 backdrop-blur-md">
+      <div className="scroll-bar absolute inset-x-0 bottom-[-2px] h-[3px] bg-sun" aria-hidden="true" />
+      <nav className="wrap flex h-16 items-center justify-between gap-4">
+        <a href="#top" className="font-display text-lg font-extrabold text-paper">
+          Moundir Rammit
         </a>
-        <div className="hidden md:flex items-center gap-8 font-mono text-[0.72rem] tracking-widest2 uppercase text-smoke">
-          <a href="#work" className="hover:text-parchment transition-colors">Works</a>
-          <a href="#about" className="hover:text-parchment transition-colors">About</a>
-          <a href="#process" className="hover:text-parchment transition-colors">Process</a>
-          <a href="#contact" className="hover:text-parchment transition-colors">Contact</a>
+        <div className="hidden lg:flex items-center gap-1 text-sm font-semibold text-mist">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="whitespace-nowrap rounded-lg px-3 py-2 transition-colors hover:bg-neon hover:text-ink"
+            >
+              {l.label}
+            </a>
+          ))}
         </div>
         <a
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-ember/60 px-4 py-2 text-xs font-mono uppercase tracking-widest2 text-ember hover:bg-ember hover:text-ink transition-colors"
+          className="btn btn-sm whitespace-nowrap"
         >
           Start a project
         </a>

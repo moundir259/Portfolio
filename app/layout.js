@@ -1,19 +1,14 @@
-import "@fontsource/fraunces/300.css";
-import "@fontsource/fraunces/400.css";
-import "@fontsource/fraunces/500.css";
-import "@fontsource/fraunces/600.css";
-import "@fontsource/fraunces/300-italic.css";
-import "@fontsource/fraunces/400-italic.css";
-import "@fontsource/fraunces/500-italic.css";
+import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 
-const siteUrl = "https://moundirrammit.com"; // update once you have your live domain
+// On Vercel this is filled in with the live domain automatically.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -22,11 +17,12 @@ export const metadata = {
     template: "%s — Moundir Rammit",
   },
   description:
-    "Moundir Rammit is an AI Artist and Creative Technologist based in Kraków, Poland, creating cinematic AI commercials, UGC campaigns, and visual stories for brands.",
+    "Moundir Rammit is an AI Artist and Creative Technologist based in Kraków, Poland, creating cinematic films, educational shorts, and marketing ads for brands.",
   keywords: [
     "AI Artist",
     "AI Creative Director",
     "AI Commercials",
+    "Educational Video",
     "UGC Content Creator",
     "Creative Technologist",
     "Moundir Rammit",
@@ -39,7 +35,7 @@ export const metadata = {
   openGraph: {
     title: "Moundir Rammit — AI Artist & Creative Technologist",
     description:
-      "Cinematic AI commercials, UGC campaigns, and visual stories for brands — real filmmaking meets generative production.",
+      "Cinematic films, educational shorts, and marketing ads. Real filmmaking meets generative production.",
     url: siteUrl,
     siteName: "Moundir Rammit",
     images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
@@ -50,7 +46,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Moundir Rammit — AI Artist & Creative Technologist",
     description:
-      "Cinematic AI commercials, UGC campaigns, and visual stories for brands.",
+      "Cinematic films, educational shorts, and marketing ads.",
     images: ["/opengraph-image.jpg"],
   },
 };

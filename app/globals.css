@@ -2,89 +2,213 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --ink: #0d0c0a;
-  --ember: #ffd400;
-  --parchment: #f3ecde;
-}
-
-* {
-  box-sizing: border-box;
-}
-
 html {
+  --accent: #2bb8ff;
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+  background: #060b18;
 }
 
 body {
-  background-color: var(--ink);
-  color: var(--parchment);
-  font-family: "Manrope", sans-serif;
+  color: #f4f7ff;
+  font-family: "Manrope", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
   background: #ffd400;
-  color: #0d0c0a;
+  color: #060b18;
 }
 
-/* Keyboard focus visibility */
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #ffd400;
-  outline-offset: 3px;
-  border-radius: 2px;
+:focus-visible {
+  outline: 3px solid #2bb8ff;
+  outline-offset: 4px;
 }
 
-/* Thin custom scrollbar to match the cinematic tone */
-::-webkit-scrollbar {
-  width: 9px;
-}
-::-webkit-scrollbar-track {
-  background: #0d0c0a;
-}
-::-webkit-scrollbar-thumb {
-  background: #33302a;
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #ffd400;
+@layer components {
+  .heading {
+    @apply font-display font-extrabold text-paper;
+    font-stretch: 116%;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /*
+    Buttons. --mx / --my hold the pointer position and are set by
+    PointerReact.jsx, so the light follows the cursor. The solid edge
+    under the button collapses on press.
+  */
+  .btn {
+    --face: #ffd400;
+    --edge: #a87f00;
+    --light: rgba(255, 255, 255, 0.75);
+    @apply relative inline-flex items-center justify-center gap-3 rounded-2xl px-6 py-4 font-display text-base font-bold text-ink;
+    min-height: 3.5rem;
+    background:
+      radial-gradient(9rem circle at var(--mx, 50%) var(--my, -60%), var(--light), transparent 70%),
+      var(--face);
+    box-shadow: 0 6px 0 var(--edge), 0 14px 28px rgba(0, 0, 0, 0.35);
+    transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
+  }
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 var(--edge), 0 22px 34px rgba(0, 0, 0, 0.4);
+  }
+  .btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 1px 0 var(--edge), 0 4px 10px rgba(0, 0, 0, 0.4);
+    transition-duration: 0.05s;
+  }
+  .btn-blue {
+    --face: #14265a;
+    --edge: #0a1433;
+    --light: rgba(43, 184, 255, 0.75);
+    @apply text-paper;
+  }
+  .btn-sm {
+    @apply rounded-xl px-4 py-2 text-sm;
+    min-height: 2.75rem;
+    box-shadow: 0 4px 0 var(--edge);
+  }
+  .btn-sm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--edge);
+  }
+  .btn-sm:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--edge);
+  }
+
+  /* Picture tiles (category buttons and video cards) */
+  .tile {
+    @apply relative isolate block overflow-hidden rounded-2xl bg-panel text-left;
+    box-shadow: 0 0 0 1px #223056;
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+  }
+  .tile img {
+    transition: transform 0.6s ease-out;
+  }
+  .tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 50%), var(--accent), transparent 70%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .tile:active {
+    transform: scale(0.98);
+  }
+  .tile:focus-visible {
+    box-shadow: 0 0 0 3px var(--accent);
+  }
+  .play {
+    @apply grid place-items-center rounded-full text-ink;
+    background: var(--accent);
+    transition: transform 0.25s ease-out;
+  }
+  @media (hover: hover) {
+    .tile:hover {
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+      box-shadow: 0 0 0 3px var(--accent), 0 24px 50px rgba(0, 0, 0, 0.5);
+    }
+    .tile:hover::after {
+      opacity: 0.4;
+    }
+    .tile:hover img {
+      transform: scale(1.05);
+    }
+    .tile:hover .play {
+      transform: scale(1.18);
+    }
+    .tile:active:hover {
+      transform: scale(0.98);
+    }
+  }
+
+  [data-accent="cinematic"] {
+    --accent: #2bb8ff;
+    --wash: rgba(22, 98, 190, 0.5);
+  }
+  [data-accent="education"] {
+    --accent: #ffd400;
+    --wash: rgba(158, 112, 0, 0.42);
+  }
+  [data-accent="ads"] {
+    --accent: #ff5a4f;
+    --wash: rgba(176, 28, 34, 0.46);
+  }
+
+  /* Section backgrounds: a colour wash over a faint studio grid */
+  .stage {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(70rem 40rem at 88% 0%, var(--wash, rgba(22, 98, 190, 0.4)), transparent 70%),
+      radial-gradient(50rem 34rem at 0% 100%, var(--wash, rgba(22, 98, 190, 0.4)), transparent 72%),
+      #060b18;
+  }
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(120, 160, 255, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 160, 255, 0.09) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent);
+  }
 }
 
-/* Grain texture overlay — subtle, cinematic, non-decorative noise */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.045;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC44NSIgbnVtT2N0YXZlcz0iMiIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNuKSIvPjwvc3ZnPg==");
+.scroll-bar {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-bar {
+    animation: fill linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
 }
 
-/* Ticker / credits marquee */
 .marquee-track {
   display: flex;
   width: max-content;
   animation: marquee 32s linear infinite;
 }
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
 @keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
   to {
     transform: translateX(-50%);
   }
 }
 
-/* Eyebrow label style used across sections */
-.eyebrow {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: #ffd400;
+dialog.player {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: inherit;
+}
+dialog.player::backdrop {
+  background: rgba(3, 6, 14, 0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -94,10 +218,11 @@ button:focus-visible {
   .marquee-track {
     animation: none;
   }
-  * {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+  .btn,
+  .tile,
+  .tile img,
+  .play {
+    transition: none;
+    transform: none !important;
   }
 }
