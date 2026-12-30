@@ -55,7 +55,7 @@ export const roster = [
   fighter("bang", "Bang (Silver Fang)", "بانغ", "Water Stream Fist", "#8fd3ff"),
   fighter("maha", "Maha Zoldyck", "ماها زولديك", "Assassin's Origin", "#9a4dff", true),
   fighter("naruto", "Naruto Uzumaki", "ناروتو أوزوماكي", "Rasengan", "#3fb4ff", true),
-  fighter("gojo", "Satoru Gojo", "ساتورو غوجو", "Limitless", "#8a6bff", false, false), // no portrait yet
+  fighter("gojo", "Satoru Gojo", "ساتورو غوجو", "Limitless", "#8a6bff"),
   null,
   null,
 ];
