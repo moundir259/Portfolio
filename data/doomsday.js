@@ -85,7 +85,7 @@ export const fights = [
   {
     pair: ["itachi", "minato"],
     videos: [
-      tiktok("superanimeka", "7722247101123415329", true),
+      youtube("TvGk0xldjVI", "Berserk anime TV"),
       tiktok("desdeuxsens", "7720556521645493537", true),
     ],
   },
